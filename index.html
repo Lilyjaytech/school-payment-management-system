@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IPMC - School Payment Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- SPLASH (shows briefly, then hidden) -->
+  <div id="splash-screen" class="splash-screen">
+    <img src="assets/ipmc_logo.png" class="splash-logo" alt="IPMC Logo" />
+    <h1>IPMC University College</h1>
+    <p>School Payment Management System</p>
+  </div>
+
+  <!-- LOGIN (Two-pane) -->
+  <div class="login-container">
+
+    <!-- LEFT PANE -->
+    <div class="login-left">
+      <img src="assets/ipmc_logo.png" class="login-logo" alt="IPMC Logo">
+      <h1>IPMC UNIVERSITY COLLEGE</h1>
+      <p class="subtitle">School Payment Management System</p>
+      <div class="login-divider"></div>
+      <h4 class="tagline">Empowering Students Through Technology</h4>
+    </div>
+
+    <!-- RIGHT PANE (form) -->
+    <div class="login-right">
+      <form id="loginForm" class="login-form" autocomplete="off">
+        <h2>Login Portal</h2>
+
+        <label for="role">Select Role</label>
+        <select id="role" required>
+          <option value="">-- Select Role --</option>
+          <option value="admin">Admin</option>
+          <option value="student">Student</option>
+        </select>
+
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+
+        <button type="submit" class="btn login-btn">Login</button>
+
+        <p class="login-footer">© <span id="year"></span> IPMC University College</p>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="js/main.js"></script>
+
+  <!-- Splash behavior: hide after 2.5s -->
+  <script>
+    window.addEventListener("load", () => {
+      const splash = document.getElementById("splash-screen");
+      const year = document.getElementById("year");
+      if (year) year.textContent = new Date().getFullYear();
+      if (!splash) return;
+      // show 2.5s then fade
+      setTimeout(() => {
+        splash.style.transition = "opacity 0.6s ease, visibility 0.6s";
+        splash.style.opacity = "0";
+        setTimeout(() => { splash.style.display = "none"; }, 650);
+      }, 2500);
+    });
+  </script>
+</body>
+</html>

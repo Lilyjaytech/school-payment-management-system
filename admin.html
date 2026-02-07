@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard - IPMC SPMS</title>
+
+  <!-- Use your CSS file path (this assumes css/style.css) -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- LEFT PANE -->
+  <div class="left-pane">
+    <img src="assets/ipmc_logo.png" alt="IPMC Logo" />
+    <h2>Admin Panel</h2>
+
+    <!-- Buttons (IDs match admin.js) -->
+    <button id="paymentDetailsBtn">📋 Payment Details</button>
+    <button id="downloadReport">⬇ Download Report</button>
+    <button id="logoutBtn">🚪 Logout</button>
+  </div>
+
+  <!-- RIGHT PANE -->
+  <div class="right-pane">
+
+    <!-- Top navbar inside right pane -->
+    <div class="navbar" role="banner">
+      <h2>Admin Dashboard</h2>
+    </div>
+
+    <!-- SUMMARY PANE -->
+    <div class="summary-pane" role="region" aria-label="Payment overview">
+      <h3>Payment Overview</h3>
+      <div class="summary-grid">
+        <div class="summary-card total">
+          <h3>Total Payments</h3>
+          <p id="totalPayments">GHS 0.00</p>
+        </div>
+        <div class="summary-card approved">
+          <h3>Approved</h3>
+          <p id="approvedPayments">GHS 0.00</p>
+        </div>
+        <div class="summary-card pending">
+          <h3>Pending</h3>
+          <p id="pendingPayments">GHS 0.00</p>
+        </div>
+        <div class="summary-card rejected">
+          <h3>Rejected</h3>
+          <p id="rejectedPayments">GHS 0.00</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHART -->
+    <div class="chart-card">
+      <h3>Payment Breakdown by Fee Type</h3>
+      <canvas id="feeChart" width="400" height="160" aria-label="Payment chart"></canvas>
+    </div>
+
+    <!-- PAYMENTS TABLE -->
+    <div class="card" aria-live="polite">
+      <h3>All Payments</h3>
+      <div style="overflow:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Course</th>
+              <th>Fee Type</th>
+              <th>Amount</th>
+              <th>Method</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="paymentTableBody">
+            <!-- Rows rendered by js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PAYMENT DETAILS MODAL -->
+  <div class="modal" id="detailsModal" aria-hidden="true" role="dialog">
+    <div class="modal-content" role="document">
+      <h3>Student Payment Details</h3>
+
+      <label for="studentSearchInput">Enter Student Name</label>
+      <input type="text" id="studentSearchInput" placeholder="e.g., Lily Jay" />
+
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button id="searchBtn" class="btn">Search</button>
+        <button id="closeModalBtn" class="btn" style="background:#555;">Close</button>
+      </div>
+
+      <div id="studentDetailsResults" style="margin-top:16px;"></div>
+
+      <div style="margin-top:12px;">
+        <button id="printStudentReport" class="btn hidden" style="background:#009966;">Download Student PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin script (loads after DOM elements exist) -->
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- LEFT PANE -->
+  <div class="left-pane">
+    <img src="assets/ipmc_Logo.png" alt="IPMC Logo" class="sidebar-logo">
+    <h2>Student Portal</h2>
+
+    <button id="openPayBtn" class="sidebar-btn"> Make Payment</button>
+    <button id="historyBtn" class="sidebar-btn"> Payment History</button>
+    <div class="sidebar-info">
+      <p><strong>Course:</strong> <span id="sidebarCourse">-</span></p>
+      <p><strong>Outstanding:</strong> <span id="sidebarOutstanding">GHS 0.00</span></p>
+    </div>
+
+    <button id="logoutBtn" class="sidebar-btn logout">🚪 Logout</button>
+  </div>
+
+  <!-- RIGHT PANE -->
+  <div class="right-pane">
+    <header class="topbar">
+      <div class="topbar-left">
+     <!--   <img src="assets/ipmc_Logo.png" class="nav-logo" alt="IPMC Logo"> -->
+      </div>
+      <div class="topbar-center"><h1>Student Dashboard</h1></div>
+      <div class="topbar-right">
+       <!-- <button id="logoutTopBtn" class="btn logout">Logout</button> -->
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Greeting / Summary cards -->
+      <section class="summary-pane">
+        <h3 id="studentGreeting">Welcome, Student</h3>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h4>Total Paid</h4>
+            <p id="totalPaid">GHS 0.00</p>
+          </div>
+          <div class="summary-card">
+            <h4>Outstanding</h4>
+            <p id="outstandingBalance">GHS 0.00</p>
+          </div>
+          <div class="summary-card">
+            <h4>Payments Made</h4> 
+            <p id="paymentsMade">0</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action buttons -->
+      <section style="margin:18px 0;">
+       <!-- <button class="btn" id="openPayBtn2">💳 Make Payment</button> -->
+        <button class="btn" id="downloadReceiptAll">🧾 Download All My Receipts</button>
+      </section>
+
+      <!-- Payment History -->
+      <section class="card">
+        <h3>Payment History</h3>
+        <div style="overflow:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Fee Type</th>
+                <th>Amount (GHS)</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="studentPaymentTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PAYMENT MODAL -->
+  <div id="paymentModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h3>Make Payment</h3>
+
+      <!-- If user logged in (spmsActiveUser) we pre-fill and hide the name field -->
+      <div id="nameFieldContainer">
+        <label for="studentName">Full Name</label>
+        <input id="studentName" type="text" placeholder="Enter your full name">
+      </div>
+
+      <label for="courseSelect">Course</label>
+      <select id="courseSelect">
+        <option value="">-- Select Course --</option>
+        <option value="Software Engineering">Software Engineering</option>
+        <option value="Networking">Networking</option>
+        <option value="Web Development">Web Development</option>
+        <option value="Data Science">Data Science</option>
+      </select>
+
+      <label for="feeType">Fee Type</label>
+      <select id="feeType">
+        <option value="">-- Select Fee Type --</option>
+        <option value="Tuition">Tuition</option>
+        <option value="Exam fee">Exam</option>
+        <option value="Library">Library</option>
+        <option value="Hostel">Hostel</option>
+        <option value="Graduation">Graduation</option>
+      </select>
+
+      <label for="amount">Amount (GHS)</label>
+      <input id="amount" type="number" placeholder="e.g., 500" min="0" step="0.01">
+
+      <label for="method">Payment Method</label>
+      <select id="method">
+        <option value="">-- Select Method --</option>
+        <option value="MoMo">MoMo</option>
+        <option value="Cash">Cash</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+      </select>
+
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button id="payNowBtn" class="btn">Pay Now</button>
+        <button id="cancelPayBtn" class="btn" style="background:#555;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/student.js"></script>
+</body>
+</html>
